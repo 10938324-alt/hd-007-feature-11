@@ -7,6 +7,10 @@ const props = defineProps({
     type: String,
     required: true
   },
+  requestType: {
+    type: String,
+    required: true
+  },
   providers: {
     type: Array,
     required: true
@@ -33,12 +37,30 @@ const selectedProvider = computed(() =>
   props.providers.find((p) => p.id === form.providerId)
 )
 
+function extractPrices(priceGuide) {
+  const matches = priceGuide.match(/(\d+(\.\d{1,2})?)元/g)
+  if (!matches) return []
+  return matches.map((m) => parseFloat(m.replace('元', '')))
+}
+
 const providerMinPrice = computed(() => {
   if (!selectedProvider.value?.priceGuide) return null
-  const matches = selectedProvider.value.priceGuide.match(/(\d+(\.\d{1,2})?)元/g)
-  if (!matches) return null
-  const prices = matches.map((m) => parseFloat(m.replace('元', '')))
-  return Math.min(...prices)
+  const allPrices = extractPrices(selectedProvider.value.priceGuide)
+  if (!allPrices.length) return null
+
+  if (props.requestType) {
+    const segments = selectedProvider.value.priceGuide.split(/[，,、;；]/)
+    for (const segment of segments) {
+      if (segment.includes(props.requestType)) {
+        const matchedPrices = extractPrices(segment)
+        if (matchedPrices.length) {
+          return Math.min(...matchedPrices)
+        }
+      }
+    }
+  }
+
+  return Math.min(...allPrices)
 })
 
 const amountValue = computed(() => {
@@ -81,7 +103,7 @@ function handleAmountInput(event) {
   checkPriceRange()
 }
 
-watch(() => form.providerId, () => {
+watch([() => form.providerId, () => props.requestType], () => {
   checkPriceRange()
 })
 

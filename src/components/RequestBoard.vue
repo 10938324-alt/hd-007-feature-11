@@ -96,6 +96,7 @@ function hasReview(request, authorType, targetType) {
         v-if="!['matched', 'completed'].includes(request.status)"
         :providers="providers"
         :request-id="request.id"
+        :request-type="request.type"
         @submit="emit('bid', $event)"
       />
 
