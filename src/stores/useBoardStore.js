@@ -26,6 +26,12 @@ function now() {
 }
 
 export function useBoardStore() {
+  function parseAmount(amountStr) {
+    if (!amountStr) return 0
+    const num = parseFloat(amountStr.replace(/[^\d.]/g, ''))
+    return isNaN(num) ? 0 : num
+  }
+
   const requestsWithBids = computed(() =>
     [...state.requests]
       .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
@@ -37,6 +43,7 @@ export function useBoardStore() {
             ...bid,
             provider: state.providers.find((provider) => provider.id === bid.providerId)
           }))
+          .sort((a, b) => parseAmount(a.amount) - parseAmount(b.amount))
       }))
   )
 

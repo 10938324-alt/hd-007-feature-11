@@ -495,6 +495,55 @@ dd {
   background: #fbf8f1;
 }
 
+.price-warning {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fff5e6;
+  color: var(--gold);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.price-warning svg {
+  flex-shrink: 0;
+}
+
+.price-confirm-dialog {
+  grid-column: 1 / -1;
+  padding: 16px;
+  border-radius: 8px;
+  background: #fff5e6;
+  border: 1px solid #f0d8a8;
+}
+
+.confirm-content {
+  display: grid;
+  gap: 12px;
+}
+
+.confirm-content .warning-icon {
+  color: var(--gold);
+  justify-self: center;
+}
+
+.confirm-content p {
+  margin: 0;
+  text-align: center;
+  color: #7a5a1a;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.confirm-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
 .bid-list {
   display: grid;
   gap: 8px;
